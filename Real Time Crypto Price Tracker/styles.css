@@ -1,0 +1,216 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+    animation: disco 8s infinite alternate;
+    color: #fff;
+    min-height: 100vh;
+}
+
+@keyframes disco {
+    from { filter: hue-rotate(0deg); }
+    to { filter: hue-rotate(60deg); }
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.header {
+    background: rgba(0,0,0,0.25);
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffeb3b;
+    text-shadow: 1px 1px 5px #ff1744;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-input {
+    padding: 10px 16px;
+    border-radius: 25px;
+    border: none;
+    width: 250px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.search-input:focus {
+    outline: none;
+    background: rgba(255,255,255,0.25);
+}
+
+/* Last Updated */
+.last-updated {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+}
+
+.update-label {
+    color: #eee;
+}
+
+.update-time {
+    color: #fff;
+    font-weight: 700;
+}
+
+/* Market Overview */
+.market-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.overview-card {
+    background: rgba(0,0,0,0.25);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+}
+
+.overview-card h3 {
+    font-size: 14px;
+    color: #eee;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.overview-data {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.coin-name { font-size: 18px; font-weight: 600; }
+.coin-change.positive { color: #00e676; }
+.coin-change.negative { color: #ff1744; }
+.coin-count { font-size: 32px; font-weight: 700; color: #ffeb3b; }
+
+/* Crypto Table */
+.crypto-list-section {
+    background: rgba(0,0,0,0.25);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.section-header h2 { font-size: 22px; font-weight: 700; }
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #00e676;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%,100% { opacity:1; }
+    50% { opacity:0.5; }
+}
+
+.crypto-table-container { overflow-x: auto; }
+
+.crypto-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.crypto-table thead {
+    background: rgba(255,255,255,0.1);
+}
+
+.crypto-table th, .crypto-table td {
+    padding: 16px;
+    font-size: 14px;
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.crypto-table tbody tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.coin-info { display: flex; align-items: center; gap: 12px; }
+.coin-icon { width:32px; height:32px; border-radius:50%; }
+.coin-details { display: flex; flex-direction: column; }
+.coin-symbol { font-size:12px; text-transform:uppercase; color:#ddd; }
+
+/* Price update animation */
+@keyframes priceUpdate {
+    0%,100%{ background: transparent; }
+    50% { background: rgba(255, 235, 59, 0.2); }
+}
+
+.price-updated { animation: priceUpdate 0.6s ease; }
+
+/* Loading/Error */
+.loading, .error-message {
+    text-align: center;
+    padding: 40px;
+    font-size: 16px;
+    color: #fff;
+}
+
+.error-message { color: #ff1744; display: none; }
+.error-message.show { display: block; }
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 30px 0;
+    color: #fff;
+    font-size: 14px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin-top: 40px;
+}
